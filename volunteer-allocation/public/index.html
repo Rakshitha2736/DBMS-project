@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Tool</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+        input, select, button {
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+        }
+        input:focus, select:focus, button:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .footer {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+        }
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Event Registration Form</h1>
+
+        <!-- Submit Form -->
+        <form id="volunteerForm">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="club_id">Club ID</label>
+            <input type="text" id="club_id" name="club_id" placeholder="Enter Club ID" required>
+
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="Compering">Compering</option>
+                <option value="Photography">Photography</option>
+                <option value="Coordinating">Coordinating</option>
+                <option value="Registration Desk">Registration Desk</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Food & Beverage">Food & Beverage</option>
+            </select>
+
+            <label for="event_name">Event Name</label>
+            <input type="text" id="event_name" name="event_name" placeholder="Enter event name" required>
+
+            <button type="submit">Submit Application</button>
+        </form>
+
+        <!-- Update Form -->
+        <h2>Update Application</h2>
+        <form id="updateForm">
+            <label for="update_id">ID</label>
+            <input type="number" id="update_id" name="update_id" placeholder="Enter ID" required>
+
+            <label for="update_name">Name</label>
+            <input type="text" id="update_name" name="update_name" placeholder="Enter new name" required>
+
+            <label for="update_club_id">Club ID</label>
+            <input type="text" id="update_club_id" name="update_club_id" placeholder="Enter new Club ID" required>
+
+            <label for="update_role">Role</label>
+            <select id="update_role" name="update_role" required>
+                <option value="" disabled selected>Select new role</option>
+                <option value="Compering">Compering</option>
+                <option value="Photography">Photography</option>
+                <option value="Coordinating">Coordinating</option>
+                <option value="Registration Desk">Registration Desk</option>
+                <option value="Technical Support">Technical Support</option>
+                <option value="Food & Beverage">Food & Beverage</option>
+            </select>
+
+            <label for="update_event_name">Event Name</label>
+            <input type="text" id="update_event_name" name="update_event_name" placeholder="Enter new event name" required>
+
+            <button type="submit">Update Application</button>
+        </form>
+
+        <!-- Delete Form -->
+        <h2>Delete Application</h2>
+        <form id="deleteForm">
+            <label for="delete_id">ID</label>
+            <input type="number" id="delete_id" name="delete_id" placeholder="Enter ID to delete" required>
+
+            <button type="submit" style="background-color: red;">Delete Application</button>
+        </form>
+
+        <div class="footer">
+            <p>Need help? <a href="#">Contact us</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Submit form
+        document.getElementById('volunteerForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const formData = {
+                name: document.getElementById('name').value,
+                club_id: document.getElementById('club_id').value,
+                role: document.getElementById('role').value,
+                event_name: document.getElementById('event_name').value
+            };
+            try {
+                const response = await fetch('/apply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const result = await response.json();
+                alert(result.message);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+
+        // Update form
+        document.getElementById('updateForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const id = document.getElementById('update_id').value;
+            const formData = {
+                name: document.getElementById('update_name').value,
+                club_id: document.getElementById('update_club_id').value,
+                role: document.getElementById('update_role').value,
+                event_name: document.getElementById('update_event_name').value
+            };
+            try {
+                const response = await fetch('/update/' + id, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const result = await response.json();
+                alert(result.message);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+
+        // Delete form
+        document.getElementById('deleteForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const id = document.getElementById('delete_id').value;
+            try {
+                const response = await fetch('/delete/' + id, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                alert(result.message);
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+
+</body>
+</html>
